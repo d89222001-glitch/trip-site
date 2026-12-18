@@ -115,6 +115,8 @@
   .stone { flex: 0 0 min(46%, 220px); min-width: 0; scroll-snap-align: start; }
   .stone img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--wash); }
   .stone figcaption { font-size: .8rem; color: var(--ink); }
+  .stone.missing .ph { aspect-ratio: 2 / 3; background: var(--wash); color: #8a8a8a; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 12px; text-align: center; font-size: .78rem; border: 1px dashed #bdbdbd; }
+  .stone.missing .ph svg { width: 100%; max-width: 180px; height: auto; }
   #photo-credits { margin: 14px 0 0; font-size: .75rem; line-height: 1.6; }
   footer { background: var(--black); color: #bdbdbd; font-size: .82rem; }
   footer .inner { max-width: var(--wrap); margin: 0 auto; padding: 28px 24px; }
@@ -342,10 +344,16 @@ function dayFigure(n) {
 // ---------- stone Buddha galleries (stones.js) ----------
 const STONES = window.STONES || {};
 const stoneSrc = (s) => COMMONS + s.src;
+// A stone with no freely usable photo yet gets a drawn card that says so (a spot to fill with your own photo).
+function stoneCard(s) {
+  if (s.missing) return `<figure class="stone missing"><div class="ph">${SHRINE_SVG}<span>還沒有可公開使用的照片<br>旅行時親自補拍</span></div><figcaption>${esc(s.caption)}</figcaption></figure>`;
+  const who = s.artist || "Taiwankengo", lic = s.license || "CC BY-SA 4.0", lurl = s.licenseUrl || "https://creativecommons.org/licenses/by-sa/4.0";
+  return `<figure class="stone"><img src="${stoneSrc(s)}" alt="${esc(s.caption)}" loading="lazy"><figcaption>${esc(s.caption)}<span class="credit"><a href="${s.page}" target="_blank" rel="noopener">${esc(who)}</a>，<a href="${lurl}" target="_blank" rel="noopener">${esc(lic)}</a></span></figcaption></figure>`;
+}
 function stoneGallery(n) {
   const list = STONES[n];
   if (!list || !list.length) return "";
-  const cards = list.map((s) => `<figure class="stone"><img src="${stoneSrc(s)}" alt="${esc(s.caption)}" loading="lazy"><figcaption>${esc(s.caption)}<span class="credit"><a href="${s.page}" target="_blank" rel="noopener">Taiwankengo</a>，<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>`).join("");
+  const cards = list.map(stoneCard).join("");
   const nav = list.length > 1 ? `<div class="gnav"><button type="button" data-dir="-1" aria-label="上一尊">←</button><button type="button" data-dir="1" aria-label="下一尊">→</button></div>` : "";
   return `<div class="gallery" data-day="${n}"><div class="ghead"><span>這一天的石佛 · ${list.length} 尊</span>${nav}</div><div class="strip" tabindex="0" aria-label="石佛照片，可左右捲動">${cards}</div></div>`;
 }
@@ -366,9 +374,12 @@ function renderPhotoCredits() {
   const h = PHOTOS.hero;
   $("lead").innerHTML = `<img src="${h.src}" alt="${esc(h.caption)}"><figcaption>${esc(h.caption)} <span class="credit">${credit(h)}</span></figcaption>`;
   const seen = Object.values(PHOTOS);
-  const stoneCount = Object.values(STONES).reduce((s, l) => s + l.length, 0);
+  const stones = Object.values(STONES).flat().filter((s) => !s.missing);
+  const by = {};
+  for (const s of stones) { const k = `${s.artist || "Taiwankengo"}|${s.license || "CC BY-SA 4.0"}|${s.licenseUrl || "https://creativecommons.org/licenses/by-sa/4.0"}`; by[k] = (by[k] || 0) + 1; }
+  const stoneCredits = Object.entries(by).map(([k, c]) => { const [a, l, u] = k.split("|"); return `${esc(a)} ${c} 張（<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>）`; }).join("、");
   $("photo-credits").innerHTML = "照片：" + seen.map((p) => `${esc(p.caption.replace(/[。，].*$/, ""))}（${credit(p)}）`).join("；") +
-    `。石佛照片 ${stoneCount} 張：Taiwankengo，<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>，經 Wikimedia Commons（每張照片下有原始頁面連結）。插圖為本站自繪。`;
+    `。石佛照片 ${stones.length} 張：${stoneCredits}，經 Wikimedia Commons（每張照片下有原始頁面連結）。插圖為本站自繪。`;
 }
 
 // ---------- render ----------

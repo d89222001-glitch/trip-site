@@ -1,5 +1,35 @@
 // Photos of the stone Buddhas themselves: all by Taiwankengo, CC BY-SA 4.0, via Wikimedia Commons (page = original file page).
 window.STONES = {
+  4: [
+    { key: "s88-40", src: "thumb/a/a1/%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8%28%E7%AC%AC%E5%9B%9B%E5%8D%81%E7%95%AA_%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86%26%E5%BC%98%E6%B3%95%E5%A4%A7%E5%B8%AB%29_%2840%E7%95%AA%29.jpg/960px-%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8%28%E7%AC%AC%E5%9B%9B%E5%8D%81%E7%95%AA_%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86%26%E5%BC%98%E6%B3%95%E5%A4%A7%E5%B8%AB%29_%2840%E7%95%AA%29.jpg", page: "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8(%E7%AC%AC%E5%9B%9B%E5%8D%81%E7%95%AA_%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86%26%E5%BC%98%E6%B3%95%E5%A4%A7%E5%B8%AB)_(40%E7%95%AA).jpg", caption: "新四國第 40 番　觀自在寺藥師如來與弘法大師", artist: "TwinkleCheng", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0" },
+    { key: "s88-66", src: "thumb/f/fd/%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8%28%E7%AC%AC%E5%85%AD%E5%8D%81%E5%85%AD%E7%95%AA_%E5%8D%83%E6%89%8B%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9%29_%2866%E7%95%AA%29.jpg/960px-%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8%28%E7%AC%AC%E5%85%AD%E5%8D%81%E5%85%AD%E7%95%AA_%E5%8D%83%E6%89%8B%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9%29_%2866%E7%95%AA%29.jpg", page: "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8(%E7%AC%AC%E5%85%AD%E5%8D%81%E5%85%AD%E7%95%AA_%E5%8D%83%E6%89%8B%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9)_(66%E7%95%AA).jpg", caption: "新四國第 66 番　雲邊寺千手觀音", artist: "TwinkleCheng", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0" },
+    { key: "s88-69", missing: true, caption: "新四國第 69 番　觀音寺（館內展出）" },
+    { key: "s88-81", missing: true, caption: "新四國第 81 番　白峯寺（龍雲寺）" }
+  ],
+  5: [
+    { key: "s88-45", src: "thumb/0/0f/2019_Yangmingshan_%E7%AC%AC45%E7%95%AA%E5%B2%A9%E5%B1%8B%E5%AF%BA%E4%B8%8D%E5%8B%95%E6%98%8E%E7%8E%8B.jpg/960px-2019_Yangmingshan_%E7%AC%AC45%E7%95%AA%E5%B2%A9%E5%B1%8B%E5%AF%BA%E4%B8%8D%E5%8B%95%E6%98%8E%E7%8E%8B.jpg", page: "https://commons.wikimedia.org/wiki/File:2019_Yangmingshan_%E7%AC%AC45%E7%95%AA%E5%B2%A9%E5%B1%8B%E5%AF%BA%E4%B8%8D%E5%8B%95%E6%98%8E%E7%8E%8B.jpg", caption: "新四國第 45 番　岩屋寺不動明王", artist: "Taiwankengo", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0" },
+    { key: "s88-48", missing: true, caption: "新四國第 48 番　西林寺" },
+    { key: "s88-55", missing: true, caption: "新四國第 55 番　南光坊" }
+  ],
+  6: [
+    { key: "s88-51", missing: true, caption: "新四國第 51 番　石手寺藥師如來" },
+    { key: "s88-64", missing: true, caption: "新四國第 64 番　前神寺" }
+  ],
+  7: [
+    { key: "s88-70", missing: true, caption: "新四國第 70 番　本山寺（溫泉會館內）" }
+  ],
+  10: [
+    { key: "guandu", missing: true, caption: "關渡宮古佛洞　無番號藥師如來（真偽待確認）" }
+  ],
+  11: [
+    { key: "s88-61", missing: true, caption: "新四國第 61 番　香園寺" }
+  ],
+  12: [
+    { key: "s33-11-16", missing: true, caption: "西國第 11–16 番　下落不明，待尋找" }
+  ],
+  13: [
+    { key: "s33-18", missing: true, caption: "西國第 18 番　頂法寺六臂如意輪觀音（臺博館，展出與否待確認）" }
+  ],
   3: [
     { key: "s88-19", src: "thumb/2/25/2018ZhengYuan_Temple_%E9%98%BF%E6%B3%A2%E5%9B%BD%E5%8D%81%E4%B9%9D%E7%95%AA%E7%AB%8B%E6%B1%9F%E5%AF%BA.jpg/960px-2018ZhengYuan_Temple_%E9%98%BF%E6%B3%A2%E5%9B%BD%E5%8D%81%E4%B9%9D%E7%95%AA%E7%AB%8B%E6%B1%9F%E5%AF%BA.jpg", page: "https://commons.wikimedia.org/wiki/File:2018ZhengYuan_Temple_%E9%98%BF%E6%B3%A2%E5%9B%BD%E5%8D%81%E4%B9%9D%E7%95%AA%E7%AB%8B%E6%B1%9F%E5%AF%BA.jpg", caption: "新四國第 19 番　立江寺延命地藏" },
     { key: "s88-22", src: "thumb/8/80/2018ZhengYuan_Temple_%E4%BA%8C%E5%8D%81%E4%BA%8C%E7%95%AA%E9%98%BF%E6%B3%A2%E5%9B%BD%E5%B9%B3%E7%AD%89%E5%AF%BA.jpg/960px-2018ZhengYuan_Temple_%E4%BA%8C%E5%8D%81%E4%BA%8C%E7%95%AA%E9%98%BF%E6%B3%A2%E5%9B%BD%E5%B9%B3%E7%AD%89%E5%AF%BA.jpg", page: "https://commons.wikimedia.org/wiki/File:2018ZhengYuan_Temple_%E4%BA%8C%E5%8D%81%E4%BA%8C%E7%95%AA%E9%98%BF%E6%B3%A2%E5%9B%BD%E5%B9%B3%E7%AD%89%E5%AF%BA.jpg", caption: "新四國第 22 番　平等寺藥師如來" },
@@ -28,7 +58,10 @@ window.STONES = {
     { key: "s33-01", src: "thumb/5/57/2018_Wugu_Siyun_Temple_%E7%AC%AC%E4%B8%80%E7%95%AA%E9%9D%92%E5%B2%B8%E6%B8%A1%E5%AF%BA%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg/960px-2018_Wugu_Siyun_Temple_%E7%AC%AC%E4%B8%80%E7%95%AA%E9%9D%92%E5%B2%B8%E6%B8%A1%E5%AF%BA%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Wugu_Siyun_Temple_%E7%AC%AC%E4%B8%80%E7%95%AA%E9%9D%92%E5%B2%B8%E6%B8%A1%E5%AF%BA%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg", caption: "西國第 1 番　青岸渡寺如意輪觀音" },
     { key: "s33-06", src: "thumb/0/07/2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AD%E7%95%AA%E5%A3%BA%E9%98%AA%E5%AF%BA%E5%8D%83%E6%89%8B%E5%8D%83%E7%9C%BC%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg/960px-2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AD%E7%95%AA%E5%A3%BA%E9%98%AA%E5%AF%BA%E5%8D%83%E6%89%8B%E5%8D%83%E7%9C%BC%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AD%E7%95%AA%E5%A3%BA%E9%98%AA%E5%AF%BA%E5%8D%83%E6%89%8B%E5%8D%83%E7%9C%BC%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg", caption: "西國第 6 番　壺阪寺千手千眼觀音" },
     { key: "s33-07", src: "thumb/1/1a/2018_Wugu_Siyun_Temple%E7%AC%AC%E4%B8%83%E7%95%AA%E5%B2%A1%E5%AF%BA%E4%BA%8C%E8%87%82%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg/960px-2018_Wugu_Siyun_Temple%E7%AC%AC%E4%B8%83%E7%95%AA%E5%B2%A1%E5%AF%BA%E4%BA%8C%E8%87%82%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Wugu_Siyun_Temple%E7%AC%AC%E4%B8%83%E7%95%AA%E5%B2%A1%E5%AF%BA%E4%BA%8C%E8%87%82%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg", caption: "西國第 7 番　岡寺二臂如意輪觀音" },
-    { key: "s33-08", src: "thumb/c/c7/2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AB%E7%95%AA%E9%95%B7%E8%B0%B7%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A7%80%E9%9F%B3.jpg/960px-2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AB%E7%95%AA%E9%95%B7%E8%B0%B7%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A7%80%E9%9F%B3.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AB%E7%95%AA%E9%95%B7%E8%B0%B7%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A7%80%E9%9F%B3.jpg", caption: "西國第 8 番　長谷寺十一面觀音" }
+    { key: "s33-08", src: "thumb/c/c7/2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AB%E7%95%AA%E9%95%B7%E8%B0%B7%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A7%80%E9%9F%B3.jpg/960px-2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AB%E7%95%AA%E9%95%B7%E8%B0%B7%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A7%80%E9%9F%B3.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Wugu_Siyun_Temple%E7%AC%AC%E5%85%AB%E7%95%AA%E9%95%B7%E8%B0%B7%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A7%80%E9%9F%B3.jpg", caption: "西國第 8 番　長谷寺十一面觀音" },
+    { key: "s33-02", missing: true, caption: "西國第 2 番　金剛寶寺十一面觀音" },
+    { key: "s33-03", missing: true, caption: "西國第 3 番　粉河寺千手觀音" },
+    { key: "s33-09", missing: true, caption: "西國第 9 番　興福寺不空羂索觀音" }
   ],
   9: [
     { key: "s33-17", src: "thumb/e/e0/2018_Lingyun_Zen_Temple%E7%AC%AC%E5%8D%81%E4%B8%83%E7%95%AA%E5%85%AD%E6%B3%A2%E7%BE%85%E8%9C%9C%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A6%B3%E9%9F%B3.jpg/960px-2018_Lingyun_Zen_Temple%E7%AC%AC%E5%8D%81%E4%B8%83%E7%95%AA%E5%85%AD%E6%B3%A2%E7%BE%85%E8%9C%9C%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A6%B3%E9%9F%B3.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Lingyun_Zen_Temple%E7%AC%AC%E5%8D%81%E4%B8%83%E7%95%AA%E5%85%AD%E6%B3%A2%E7%BE%85%E8%9C%9C%E5%AF%BA%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A6%B3%E9%9F%B3.jpg", caption: "西國第 17 番　六波羅蜜寺十一面觀音" },
@@ -36,10 +69,16 @@ window.STONES = {
     { key: "s33-24", src: "thumb/e/ed/2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E7%95%AA%E4%B8%AD%E5%B1%B1%E5%AF%BA%E4%BA%8C%E8%87%82%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A6%B3%E9%9F%B3.jpg/960px-2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E7%95%AA%E4%B8%AD%E5%B1%B1%E5%AF%BA%E4%BA%8C%E8%87%82%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A6%B3%E9%9F%B3.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E7%95%AA%E4%B8%AD%E5%B1%B1%E5%AF%BA%E4%BA%8C%E8%87%82%E5%8D%81%E4%B8%80%E9%9D%A2%E8%A6%B3%E9%9F%B3.jpg", caption: "西國第 24 番　中山寺二臂十一面觀音" },
     { key: "s33-26", src: "thumb/c/cf/2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E7%95%AA%E4%BA%8C%E8%87%82%E5%8D%83%E6%89%8B%E5%8D%83%E7%9C%BC%E9%9D%A2%E8%A6%B3%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg/960px-2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E7%95%AA%E4%BA%8C%E8%87%82%E5%8D%83%E6%89%8B%E5%8D%83%E7%9C%BC%E9%9D%A2%E8%A6%B3%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E7%95%AA%E4%BA%8C%E8%87%82%E5%8D%83%E6%89%8B%E5%8D%83%E7%9C%BC%E9%9D%A2%E8%A6%B3%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9.jpg", caption: "西國第 26 番　二臂千手千眼觀音" },
     { key: "s33-27", src: "thumb/a/a3/2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%83%E7%95%AA%E5%9C%93%E6%95%99%E5%AF%BA%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A6%B3%E9%9F%B3.jpg/960px-2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%83%E7%95%AA%E5%9C%93%E6%95%99%E5%AF%BA%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A6%B3%E9%9F%B3.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%83%E7%95%AA%E5%9C%93%E6%95%99%E5%AF%BA%E5%A6%82%E6%84%8F%E8%BC%AA%E8%A6%B3%E9%9F%B3.jpg", caption: "西國第 27 番　圓教寺如意輪觀音" },
-    { key: "s33-28", src: "thumb/b/ba/2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E7%95%AA%E3%82%BF%E3%83%B3%E3%82%B4%E6%88%90%E7%9B%B8%E5%AF%BA%E8%81%96%E8%A6%B3%E9%9F%B3.jpg/960px-2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E7%95%AA%E3%82%BF%E3%83%B3%E3%82%B4%E6%88%90%E7%9B%B8%E5%AF%BA%E8%81%96%E8%A6%B3%E9%9F%B3.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E7%95%AA%E3%82%BF%E3%83%B3%E3%82%B4%E6%88%90%E7%9B%B8%E5%AF%BA%E8%81%96%E8%A6%B3%E9%9F%B3.jpg", caption: "西國第 28 番　成相寺聖觀音" }
+    { key: "s33-28", src: "thumb/b/ba/2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E7%95%AA%E3%82%BF%E3%83%B3%E3%82%B4%E6%88%90%E7%9B%B8%E5%AF%BA%E8%81%96%E8%A6%B3%E9%9F%B3.jpg/960px-2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E7%95%AA%E3%82%BF%E3%83%B3%E3%82%B4%E6%88%90%E7%9B%B8%E5%AF%BA%E8%81%96%E8%A6%B3%E9%9F%B3.jpg", page: "https://commons.wikimedia.org/wiki/File:2018_Lingyun_Zen_Temple%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E7%95%AA%E3%82%BF%E3%83%B3%E3%82%B4%E6%88%90%E7%9B%B8%E5%AF%BA%E8%81%96%E8%A6%B3%E9%9F%B3.jpg", caption: "西國第 28 番　成相寺聖觀音" },
+    { key: "s33-19", missing: true, caption: "西國第 19 番　行願寺" },
+    { key: "s33-20", missing: true, caption: "西國第 20 番　善峯寺" },
+    { key: "s33-21", missing: true, caption: "西國第 21 番　穴太寺" },
+    { key: "s33-23", missing: true, caption: "西國第 23 番　勝尾寺" },
+    { key: "s33-25", missing: true, caption: "西國第 25 番　播州清水寺" }
   ],
   14: [
-    { key: "s88-88", src: "thumb/a/a5/2019Beitou%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AB%E7%95%AA%E9%86%AB%E7%8E%8B%E5%B1%B1%E5%A4%A7%E7%AA%AA%E5%AF%BA%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86.jpg/960px-2019Beitou%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AB%E7%95%AA%E9%86%AB%E7%8E%8B%E5%B1%B1%E5%A4%A7%E7%AA%AA%E5%AF%BA%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86.jpg", page: "https://commons.wikimedia.org/wiki/File:2019Beitou%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AB%E7%95%AA%E9%86%AB%E7%8E%8B%E5%B1%B1%E5%A4%A7%E7%AA%AA%E5%AF%BA%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86.jpg", caption: "新四國第 88 番　大窪寺藥師如來（結願）" }
+    { key: "s88-88", src: "thumb/a/a5/2019Beitou%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AB%E7%95%AA%E9%86%AB%E7%8E%8B%E5%B1%B1%E5%A4%A7%E7%AA%AA%E5%AF%BA%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86.jpg/960px-2019Beitou%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AB%E7%95%AA%E9%86%AB%E7%8E%8B%E5%B1%B1%E5%A4%A7%E7%AA%AA%E5%AF%BA%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86.jpg", page: "https://commons.wikimedia.org/wiki/File:2019Beitou%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AB%E7%95%AA%E9%86%AB%E7%8E%8B%E5%B1%B1%E5%A4%A7%E7%AA%AA%E5%AF%BA%E8%97%A5%E5%B8%AB%E5%A6%82%E4%BE%86.jpg", caption: "新四國第 88 番　大窪寺藥師如來（結願）" },
+    { key: "s88-83", src: "thumb/2/26/%E5%8C%97%E6%8A%95%E6%99%AE%E6%BF%9F%E5%AF%BA%28%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E7%95%AA_%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9%29_%2883%E7%95%AA%29.jpg/960px-%E5%8C%97%E6%8A%95%E6%99%AE%E6%BF%9F%E5%AF%BA%28%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E7%95%AA_%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9%29_%2883%E7%95%AA%29.jpg", page: "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%8A%95%E6%99%AE%E6%BF%9F%E5%AF%BA(%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E7%95%AA_%E8%A7%80%E4%B8%96%E9%9F%B3%E8%8F%A9%E8%96%A9)_(83%E7%95%AA).jpg", caption: "新四國第 83 番　一宮寺聖觀音", artist: "TwinkleCheng", license: "CC BY 4.0", licenseUrl: "https://creativecommons.org/licenses/by/4.0" }
   ]
 };
 
