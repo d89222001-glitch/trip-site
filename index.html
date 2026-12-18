@@ -82,6 +82,18 @@
   .item .c { font-size: .82rem; color: var(--ink-soft); text-align: right; white-space: nowrap; }
   .stay { font-size: .85rem; color: var(--ink-soft); padding-top: 10px; }
 
+  /* private notes */
+  .notes { margin-top: 40px; padding-top: 16px; border-top: 4px solid var(--ink); }
+  .notes h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.7rem; }
+  .notes p { margin: 0 0 12px; font-size: .9rem; }
+  .notes label { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; margin-bottom: 4px; }
+  .notes textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--ink); resize: vertical; }
+  .notes form button { font: inherit; font-size: .85rem; font-weight: 700; background: var(--ink); color: #fff; border: 0; padding: 6px 14px; margin-top: 8px; cursor: pointer; }
+  .notes form button:hover { background: var(--accent); }
+  #note-list { margin: 16px 0 0; padding-left: 1.3em; }
+  #note-list li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  #note-list li.empty { list-style: none; margin-left: -1.3em; }
+  #note-list button { font: inherit; font-size: .75rem; background: none; border: 1px solid var(--rule); padding: 0 8px; cursor: pointer; color: var(--ink-soft); }
   /* photos */
   figure { margin: 0; }
   .lead { max-width: var(--wrap); margin: 0 auto; padding: 24px 24px 0; }
@@ -145,6 +157,16 @@
   </div>
   <aside id="timeline">
     <div id="days"></div>
+    <section id="notes" class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">我的旅行建議筆記</h2>
+      <p class="muted">這裡寫的內容<strong>只存在你這台裝置的這個瀏覽器</strong>，不會上傳，別人看不到；換瀏覽器或清除瀏覽器資料就會消失。</p>
+      <form id="note-form">
+        <label for="note-text">一句旅行建議</label>
+        <textarea id="note-text" rows="2" maxlength="200" required placeholder="例如：去臨濟寺記得 11:00 前進去"></textarea>
+        <button type="submit">存在這個瀏覽器</button>
+      </form>
+      <ol id="note-list"></ol>
+    </section>
   </aside>
 </main>
 <footer id="sources"><div class="inner">
@@ -506,6 +528,36 @@ fetch("https://api.frankfurter.dev/v2/rates?base=TWD&quotes=JPY,KRW")
   })
   .catch(() => { rateNote = "今天的匯率查不到（離線也沒關係）"; renderRate(); });
 
+// ---------- private notes: saved only in this browser (localStorage), never sent anywhere ----------
+const NOTES_KEY = "trip-site-notes";
+function readNotes() {
+  try { return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); } catch { return []; }
+}
+function writeNotes(list) {
+  try { localStorage.setItem(NOTES_KEY, JSON.stringify(list)); return true; } catch { return false; }
+}
+function renderNotes() {
+  const list = readNotes();
+  $("note-list").innerHTML = list.length
+    ? list.map((n, i) => `<li><span>${esc(n.text)}</span> <span class="muted">${esc(n.at)}</span> <button type="button" data-i="${i}" aria-label="刪除這則筆記">刪除</button></li>`).join("")
+    : '<li class="muted empty">還沒有筆記。</li>';
+  for (const b of $("note-list").querySelectorAll("button[data-i]")) {
+    b.onclick = () => { const l = readNotes(); l.splice(Number(b.dataset.i), 1); writeNotes(l); renderNotes(); };
+  }
+}
+$("note-form").onsubmit = (e) => {
+  e.preventDefault();
+  const text = $("note-text").value.trim().slice(0, 200);
+  if (!text) return;
+  const d = new Date();
+  const list = readNotes();
+  list.push({ text, at: `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` });
+  if (!writeNotes(list)) { toast("這個瀏覽器不允許儲存，筆記沒有存起來。"); return; }
+  $("note-text").value = "";
+  renderNotes();
+};
+
+renderNotes();
 renderPhotoCredits();
 loadOnce();
 </script>
