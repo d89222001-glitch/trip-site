@@ -105,6 +105,16 @@
   .photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--wash); }
   .photo.art { background: var(--wash); color: #8a8a8a; display: grid; place-items: center; padding: 18px 0; }
   .photo.art .shrine { width: 220px; height: auto; }
+  .gallery { margin: 4px 0 16px; }
+  .ghead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+  .gnav { display: flex; gap: 6px; }
+  .gnav button { font: inherit; font-size: 1rem; width: 44px; height: 36px; background: var(--paper); border: 1px solid var(--ink); cursor: pointer; }
+  .gnav button:hover { background: var(--ink); color: #fff; }
+  .strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  .strip:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stone { flex: 0 0 min(46%, 220px); min-width: 0; scroll-snap-align: start; }
+  .stone img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--wash); }
+  .stone figcaption { font-size: .8rem; color: var(--ink); }
   #photo-credits { margin: 14px 0 0; font-size: .75rem; line-height: 1.6; }
   footer { background: var(--black); color: #bdbdbd; font-size: .82rem; }
   footer .inner { max-width: var(--wrap); margin: 0 auto; padding: 28px 24px; }
@@ -178,6 +188,7 @@
   <p id="photo-credits"></p>
 </div></footer>
 <div id="toast" aria-live="polite"></div>
+<script src="stones.js"></script>
 <script>
 "use strict";
 const DAY_COLOURS = ["#0068b0", "#008055", "#db6a41", "#7a4fb0", "#b8001d", "#00838f", "#a86b00"];
@@ -321,14 +332,41 @@ const SHRINE_SVG = `<svg viewBox="0 0 240 120" role="img" aria-label="插圖：�
 </svg>`;
 function dayFigure(n) {
   const p = PHOTOS[n];
-  if (!p) return `<figure class="photo art">${SHRINE_SVG}</figure>`;
-  return `<figure class="photo"><img src="${p.src}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)} <span class="credit">${credit(p)}</span></figcaption></figure>`;
+  const main = p
+    ? `<figure class="photo"><img src="${p.src}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)} <span class="credit">${credit(p)}</span></figcaption></figure>`
+    : (STONES[n] ? "" : `<figure class="photo art">${SHRINE_SVG}</figure>`);
+  return main + stoneGallery(n);
+}
+// ---------- stone Buddha galleries (stones.js) ----------
+const STONES = window.STONES || {};
+const stoneSrc = (s) => COMMONS + s.src;
+function stoneGallery(n) {
+  const list = STONES[n];
+  if (!list || !list.length) return "";
+  const cards = list.map((s) => `<figure class="stone"><img src="${stoneSrc(s)}" alt="${esc(s.caption)}" loading="lazy"><figcaption>${esc(s.caption)}<span class="credit"><a href="${s.page}" target="_blank" rel="noopener">Taiwankengo</a>，<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>`).join("");
+  const nav = list.length > 1 ? `<div class="gnav"><button type="button" data-dir="-1" aria-label="上一尊">←</button><button type="button" data-dir="1" aria-label="下一尊">→</button></div>` : "";
+  return `<div class="gallery" data-day="${n}"><div class="ghead"><span>這一天的石佛 · ${list.length} 尊</span>${nav}</div><div class="strip" tabindex="0" aria-label="石佛照片，可左右捲動">${cards}</div></div>`;
+}
+function bindGalleries() {
+  for (const g of document.querySelectorAll(".gallery")) {
+    const strip = g.querySelector(".strip");
+    const go = (dir) => {
+      const cards = [...strip.children];
+      const cur = cards.findIndex((c) => c.offsetLeft - strip.offsetLeft >= strip.scrollLeft - 4);
+      const next = cards[Math.max(0, Math.min(cards.length - 1, (cur < 0 ? 0 : cur) + dir))];
+      strip.scrollTo({ left: next.offsetLeft - strip.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    };
+    for (const b of g.querySelectorAll(".gnav button")) b.onclick = () => go(Number(b.dataset.dir));
+    strip.onkeydown = (e) => { if (e.key === "ArrowRight") { e.preventDefault(); go(1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } };
+  }
 }
 function renderPhotoCredits() {
   const h = PHOTOS.hero;
   $("lead").innerHTML = `<img src="${h.src}" alt="${esc(h.caption)}"><figcaption>${esc(h.caption)} <span class="credit">${credit(h)}</span></figcaption>`;
   const seen = Object.values(PHOTOS);
-  $("photo-credits").innerHTML = "照片：" + seen.map((p) => `${esc(p.caption.replace(/[。，].*$/, ""))}（${credit(p)}）`).join("；") + "。插圖為本站自繪。";
+  const stoneCount = Object.values(STONES).reduce((s, l) => s + l.length, 0);
+  $("photo-credits").innerHTML = "照片：" + seen.map((p) => `${esc(p.caption.replace(/[。，].*$/, ""))}（${credit(p)}）`).join("；") +
+    `。石佛照片 ${stoneCount} 張：Taiwankengo，<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>，經 Wikimedia Commons（每張照片下有原始頁面連結）。插圖為本站自繪。`;
 }
 
 // ---------- render ----------
@@ -377,6 +415,7 @@ function render(prev) {
     html += `</div>`;
   }
   $("days").innerHTML = html;
+  bindGalleries();
   for (const el of document.querySelectorAll(".item")) {
     const open = () => select(el.dataset.key);
     el.onclick = open;
