@@ -5,92 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我的兩週旅行</title>
 <style>
+  /* Editorial travel-magazine look: black masthead, big serif headlines, white page, hairline rules. */
   :root {
-    --ink: #22262a; --ink-soft: #4a5259; --paper: #ffffff; --wash: #f4f5f6; --rule: #d5d9dd;
-    --green: #008055; --blue: #0068b0; --yellow: #ffd100; --amber: #ff9e0a; --red: #b8001d;
-    --font: "Atkinson Hyperlegible Next", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+    --ink: #141414; --ink-soft: #5a5a5a; --paper: #ffffff; --wash: #f6f6f6; --rule: #e0e0e0;
+    --black: #000000; --accent: #1f6f5c; --yellow: #fff1b8; --amber: #b26a00;
+    --serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, "Times New Roman", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    --wrap: 1200px;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; }
-  body { font-family: var(--font); color: var(--ink); background: var(--paper); display: grid;
-         grid-template-rows: auto auto 1fr auto; font-size: 15px; line-height: 1.45; }
-  header { display: grid; grid-template-columns: 1fr minmax(320px, 460px); gap: 16px; align-items: center;
-           padding: 12px 20px; border-bottom: 1px solid var(--rule); }
-  h1 { margin: 0; font-size: 1.6rem; }
-  .sub { color: var(--ink-soft); margin-top: 2px; }
-  .budget-label { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
-  .budget-label .cap { font-weight: 400; color: var(--ink-soft); }
-  .meter { height: 14px; background: var(--wash); border: 1px solid var(--rule); border-radius: 7px; overflow: hidden; margin: 6px 0 4px; }
-  .meter > div { height: 100%; width: 0; background: var(--green); transition: width .6s ease, background-color .4s; }
-  .meter.warn > div { background: var(--amber); }
-  .meter.over > div { background: var(--red); }
-  .rate { font-size: .85rem; color: var(--ink-soft); }
-  #banner { display: none; margin: 0; padding: 10px 20px; border-bottom: 1px solid var(--rule); }
-  #banner.show { display: block; animation: drop .35s ease; }
-  #banner.blocked { background: #fbe9ec; border-left: 6px solid var(--red); }
-  #banner.unreadable { background: #fff6e0; border-left: 6px solid var(--amber); }
-  #banner h2 { margin: 0 0 4px; font-size: 1.1rem; }
-  #banner.blocked h2 { color: var(--red); }
-  #banner ul { margin: 0; padding-left: 1.2em; }
-  #banner .close { float: right; font: inherit; border: 1px solid var(--rule); background: var(--paper); border-radius: 6px; padding: 2px 10px; cursor: pointer; }
-  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr); min-height: 0; }
-  main > * { min-height: 0; }
-  #mapwrap { position: relative; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-  #map { min-height: 280px; overflow: auto; padding: 12px 20px; }
-  #map h4 { margin: 12px 0 4px; }
-  #map ol { margin: 0; padding-left: 1.4em; }
-  #map li { padding: 2px 0; }
-  #map li.leg-new { animation: flash 1.2s ease 2; }
-  .mymaps { padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
-  #detail { border-top: 1px solid var(--rule); padding: 10px 16px; height: 172px; overflow: auto; font-size: .92rem; }
-  #detail h3 { margin: 0 0 4px; font-size: 1.05rem; }
-  #detail .muted, .muted { color: var(--ink-soft); }
-  #timeline { overflow-y: auto; padding: 12px 16px; border-left: 1px solid var(--rule); background: var(--wash); }
-  .legend { font-size: .85rem; color: var(--ink-soft); background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
-  .legend ol { margin: 4px 0 0; padding-left: 1.3em; }
-  .day { background: var(--paper); border: 1px solid var(--rule); border-left: 6px solid var(--c, var(--blue)); border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; }
-  .day.empty { border-style: dashed; border-left-width: 1px; background: transparent; color: var(--ink-soft); }
-  .day-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-weight: 700; }
-  .day-head .meta { font-weight: 400; font-size: .85rem; color: var(--ink-soft); white-space: nowrap; }
-  .wx { font-size: .82rem; color: var(--ink-soft); }
-  .risk { font-size: .82rem; color: var(--ink); background: #fff6e0; border-left: 4px solid var(--amber); border-radius: 4px; padding: 2px 8px; margin: 4px 0; }
-  .item { display: grid; grid-template-columns: 92px 1fr auto; gap: 6px; padding: 4px 6px; border-radius: 6px; cursor: pointer; align-items: baseline; }
-  .item:hover, .item:focus { background: var(--wash); outline: none; }
-  .item .t { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
-  .item .k { display: inline-block; font-size: .75rem; padding: 0 6px; border-radius: 10px; background: var(--wash); border: 1px solid var(--rule); margin-right: 4px; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.6; }
+  a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+
+  /* masthead */
+  .masthead { background: var(--black); color: #fff; }
+  .masthead .bar { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; letter-spacing: .08em; }
+  .masthead nav { display: flex; gap: 24px; font-size: .9rem; }
+  .masthead nav a { color: #fff; text-decoration: none; }
+  .masthead nav a:hover { text-decoration: underline; color: #fff; }
+  .section-bar { border-bottom: 1px solid var(--rule); }
+  .section-bar div { max-width: var(--wrap); margin: 0 auto; padding: 10px 24px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* hero */
+  header.hero { max-width: var(--wrap); margin: 0 auto; padding: 48px 24px 32px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 40px; align-items: end; border-bottom: 1px solid var(--ink); }
+  .kicker { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  h1 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.12; letter-spacing: -.01em; }
+  .sub { color: var(--ink-soft); margin-top: 14px; font-size: 1.05rem; }
+  .facts { border-left: 1px solid var(--rule); padding-left: 24px; }
+  .budget-label { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; }
+  .budget-label::before { content: "預估總花費"; display: block; font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .14em; color: var(--ink-soft); }
+  .rate { font-size: .82rem; color: var(--ink-soft); margin-top: 6px; }
+
+  #banner { display: none; max-width: var(--wrap); margin: 16px auto 0; padding: 12px 24px; }
+  #banner.show { display: block; }
+  #banner.unreadable { background: var(--yellow); border-left: 4px solid var(--amber); }
+  #banner h2 { margin: 0; font-size: 1.05rem; }
+
+  /* body: story on the left, sticky sidebar on the right */
+  main { max-width: var(--wrap); margin: 0 auto; padding: 32px 24px 48px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr); gap: 48px; align-items: start; }
+  #timeline { order: 1; }
+  #mapwrap { order: 2; position: sticky; top: 16px; max-height: calc(100vh - 32px); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 24px; }
+  #detail { order: -1; border-top: 4px solid var(--ink); padding-top: 14px; font-size: .95rem; max-height: 40vh; overflow: auto; }
+  #detail h3 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; }
+  #detail p { margin: 0 0 10px; }
+  #map { overflow: auto; border-top: 1px solid var(--ink); padding-top: 14px; font-size: .9rem; }
+  #map h4 { margin: 18px 0 6px; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  #map ol { margin: 0; padding-left: 1.3em; }
+  #map li { padding: 3px 0; color: var(--ink-soft); }
+  #map li a { color: var(--ink); }
+  .mymaps { padding-bottom: 14px; border-bottom: 1px solid var(--rule); color: var(--ink-soft); }
+  .mymaps strong { color: var(--ink); }
+  button#csv { font: inherit; font-size: .85rem; font-weight: 700; background: var(--ink); color: #fff; border: 0; padding: 6px 14px; margin: 6px 0; cursor: pointer; }
+  button#csv:hover { background: var(--accent); }
+  .muted { color: var(--ink-soft); }
+
+  /* days as story sections */
+  .day { padding: 28px 0 20px; border-top: 1px solid var(--rule); }
+  .day:first-child { border-top: 0; padding-top: 0; }
+  .day.empty { color: var(--ink-soft); padding: 16px 0; }
+  .day-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin-bottom: 12px; }
+  .day-head > span:first-child { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; line-height: 1.25; }
+  .day-head > span:first-child::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--c, var(--accent)); margin-right: 12px; vertical-align: middle; }
+  .day.empty .day-head > span:first-child { font-size: 1.1rem; }
+  .day-head .meta { font-size: .75rem; font-weight: 700; letter-spacing: .1em; color: var(--ink-soft); white-space: nowrap; }
+  .wx { font-size: .85rem; color: var(--ink-soft); }
+  .risk { font-size: .85rem; background: var(--yellow); padding: 4px 10px; margin: 6px 0; }
+  .item { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); cursor: pointer; align-items: baseline; }
+  .item:hover > span:nth-child(2), .item:focus > span:nth-child(2) { text-decoration: underline; text-underline-offset: 3px; }
+  .item:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .item .t { font-variant-numeric: tabular-nums; color: var(--ink-soft); font-size: .9rem; }
+  .item > span:nth-child(2) { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.4; }
+  .item .k { display: block; font-family: var(--sans); font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
   .item .c { font-size: .82rem; color: var(--ink-soft); text-align: right; white-space: nowrap; }
-  .stay { font-size: .85rem; color: var(--ink-soft); padding: 2px 6px; }
-  .is-new { animation: flash 1.6s ease; }
-  .day.is-new { animation: slidein .6s ease, flash 1.6s ease; }
-  footer { font-size: .78rem; color: var(--ink-soft); padding: 6px 20px; border-top: 1px solid var(--rule); }
-  footer a { color: var(--ink-soft); }
-  #toast { position: fixed; left: 20px; bottom: 44px; z-index: 1000; display: grid; gap: 8px; }
-  .toast { background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); animation: rise .3s ease; max-width: 360px; }
-  .toast.ok { background: var(--green); }
-  .pulse { animation: pulse 1.2s ease 2; }
-  @keyframes flash { 0% { background: var(--yellow); } 100% { background: transparent; } }
-  @keyframes slidein { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes rise { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes drop { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes pulse { 0%, 100% { stroke-width: 2; } 50% { stroke-width: 9; } }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .is-new { outline: 3px solid var(--yellow); }
+  .stay { font-size: .85rem; color: var(--ink-soft); padding-top: 10px; }
+
+  /* photos */
+  figure { margin: 0; }
+  .lead { max-width: var(--wrap); margin: 0 auto; padding: 24px 24px 0; }
+  .lead img { display: block; width: 100%; height: min(62vh, 560px); object-fit: cover; object-position: center 35%; background: var(--wash); }
+  figcaption { font-size: .82rem; color: var(--ink-soft); padding: 8px 0 0; line-height: 1.5; }
+  figcaption .credit { display: block; font-size: .75rem; }
+  figcaption a { color: var(--ink-soft); }
+  .photo { margin: 4px 0 16px; }
+  .photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--wash); }
+  .photo.art { background: var(--wash); color: #8a8a8a; display: grid; place-items: center; padding: 18px 0; }
+  .photo.art .shrine { width: 220px; height: auto; }
+  #photo-credits { margin: 14px 0 0; font-size: .75rem; line-height: 1.6; }
+  footer { background: var(--black); color: #bdbdbd; font-size: .82rem; }
+  footer .inner { max-width: var(--wrap); margin: 0 auto; padding: 28px 24px; }
+  footer .brand { color: #fff; display: block; margin-bottom: 10px; }
+  footer a { color: #fff; }
+  #toast { position: fixed; left: 20px; bottom: 20px; z-index: 1000; display: grid; gap: 8px; }
+  .toast { background: var(--ink); color: #fff; padding: 10px 14px; max-width: 360px; }
+  .is-new { animation: none; }
+  @media (max-width: 900px) {
+    header.hero, main { grid-template-columns: 1fr; gap: 24px; }
+    .facts { border-left: 0; padding-left: 0; }
+    #mapwrap { position: static; max-height: none; }
+    .masthead nav { gap: 14px; }
+    .item { grid-template-columns: 64px minmax(0, 1fr); }
+    .item .c { grid-column: 2; text-align: left; }
   }
-  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } #timeline { border-left: 0; } header { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1 id="title">我的兩週旅行</h1>
-    <div class="sub" id="dates">正在讀 itinerary.js…</div>
+<div class="masthead">
+  <div class="bar">
+    <span class="brand">石佛遍路</span>
+    <nav aria-label="頁面導覽"><a href="#timeline">行程</a><a href="#map">地圖</a><a href="#sources">資料來源</a></nav>
   </div>
+</div>
+<div class="section-bar"><div>旅行 · 台北 · 文化與歷史</div></div>
+<header class="hero">
   <div>
-    <div class="budget-label"><span>總花費 <span id="total">NT$0</span></span></div>
+    <div class="kicker">日據時代石佛巡禮</div>
+    <h1 id="title">我的兩週旅行</h1>
+    <div class="sub" id="dates">正在讀取行程…</div>
+  </div>
+  <div class="facts">
+    <div class="budget-label"><span id="total">NT$0</span></div>
     <div class="rate" id="rate"></div>
   </div>
 </header>
+<figure id="lead" class="lead"></figure>
 <section id="banner" aria-live="polite"></section>
 <main>
   <div id="mapwrap">
@@ -101,18 +141,20 @@
       </div>
       <div id="legs"></div>
     </div>
-    <div id="detail"><span class="muted">點右邊的行程，這裡會出現它的介紹和 Google 地圖連結。</span></div>
+    <div id="detail"><span class="muted">點左邊的行程，這裡會出現它的介紹和 Google 地圖連結。</span></div>
   </div>
   <aside id="timeline">
     <div id="days"></div>
   </aside>
 </main>
-<footer>
+<footer id="sources"><div class="inner">
+  <span class="brand">石佛遍路</span>
   地圖連結 <a href="https://developers.google.com/maps/documentation/urls/get-started">Google Maps URLs</a>（不需要金鑰）·
   天氣 <a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）·
   景點介紹 <a href="https://en.wikivoyage.org/">Wikivoyage</a>（CC BY-SA 4.0）·
   匯率 <a href="https://frankfurter.dev/">Frankfurter</a>
-</footer>
+  <p id="photo-credits"></p>
+</div></footer>
 <div id="toast" aria-live="polite"></div>
 <script>
 "use strict";
@@ -216,6 +258,57 @@ function toast(text, kind = "") {
   setTimeout(() => t.remove(), 3200);
 }
 
+// ---------- photos (Wikimedia Commons, CC BY-SA; credited under each photo and in the footer) ----------
+const COMMONS = "https://upload.wikimedia.org/wikipedia/commons/";
+const PHOTOS = {
+  hero: { src: COMMONS + "thumb/a/af/2018Taipei_Mazu_Temple_%E7%AC%AC%E4%B8%80%E7%95%AA%E9%9C%8A%E5%B1%B1%E5%AF%BA%E9%87%88%E8%BF%A6%E5%A6%82%E6%9D%A5.jpg/1280px-2018Taipei_Mazu_Temple_%E7%AC%AC%E4%B8%80%E7%95%AA%E9%9C%8A%E5%B1%B1%E5%AF%BA%E9%87%88%E8%BF%A6%E5%A6%82%E6%9D%A5.jpg",
+    caption: "臺北天后宮的新四國第 1 番石佛（靈山寺釋迦如來），遍路從這裡開始。", artist: "Taiwankengo", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2018Taipei_Mazu_Temple_%E7%AC%AC%E4%B8%80%E7%95%AA%E9%9C%8A%E5%B1%B1%E5%AF%BA%E9%87%88%E8%BF%A6%E5%A6%82%E6%9D%A5.jpg" },
+  1: { src: COMMONS + "7/7e/Taipei_Mazu_Temple_20060214.jpg",
+    caption: "臺北天后宮，日據時代新高野山弘法寺的舊址。", artist: "mingwangx", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+    page: "https://commons.wikimedia.org/wiki/File:Taipei_Mazu_Temple_20060214.jpg" },
+  2: { src: COMMONS + "thumb/9/94/Mahavira_Hall_of_Linji_Huguo_Chan_Temple_20250107.jpg/1280px-Mahavira_Hall_of_Linji_Huguo_Chan_Temple_20250107.jpg",
+    caption: "臨濟護國禪寺大雄寶殿。", artist: "阿道", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Mahavira_Hall_of_Linji_Huguo_Chan_Temple_20250107.jpg" },
+  4: { src: COMMONS + "thumb/4/4b/%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8%28%E5%8E%9F%E4%BD%B3%E5%B1%B1%E6%97%85%E9%A4%A8%29.jpg/1280px-%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8%28%E5%8E%9F%E4%BD%B3%E5%B1%B1%E6%97%85%E9%A4%A8%29.jpg",
+    caption: "北投文物館，原佳山旅館。", artist: "寺人孟子", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    page: "https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%8A%95%E6%96%87%E7%89%A9%E9%A4%A8(%E5%8E%9F%E4%BD%B3%E5%B1%B1%E6%97%85%E9%A4%A8).jpg" },
+  9: { src: COMMONS + "thumb/3/34/2018_Lingyun_Zen_Temple_%E8%A7%80%E9%9F%B3%E5%B1%B1%E5%87%8C%E9%9B%B2%E7%A6%AA%E5%AF%BA%E5%8F%A4%E7%89%8C%E6%A8%93.jpg/1280px-2018_Lingyun_Zen_Temple_%E8%A7%80%E9%9F%B3%E5%B1%B1%E5%87%8C%E9%9B%B2%E7%A6%AA%E5%AF%BA%E5%8F%A4%E7%89%8C%E6%A8%93.jpg",
+    caption: "觀音山凌雲禪寺古牌樓。", artist: "Taiwankengo", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2018_Lingyun_Zen_Temple_%E8%A7%80%E9%9F%B3%E5%B1%B1%E5%87%8C%E9%9B%B2%E7%A6%AA%E5%AF%BA%E5%8F%A4%E7%89%8C%E6%A8%93.jpg" },
+  10: { src: COMMONS + "thumb/5/53/Taipeh_Guandu_Temple_Dachlandschaft_02.jpg/1280px-Taipeh_Guandu_Temple_Dachlandschaft_02.jpg",
+    caption: "關渡宮的屋頂。", artist: "Zairon", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Taipeh_Guandu_Temple_Dachlandschaft_02.jpg" },
+  12: { src: COMMONS + "thumb/e/e9/2018_Lingyun_Zen_Temple_%E6%96%B0%E8%8E%8A%E9%83%A1%E5%BD%B9%E6%89%80%E5%AF%84%E8%B4%88%E8%A7%80%E9%9F%B3%E5%B1%B1%E5%87%8C%E9%9B%B2%E7%A6%AA%E5%AF%BA%E7%A2%91.jpg/1280px-2018_Lingyun_Zen_Temple_%E6%96%B0%E8%8E%8A%E9%83%A1%E5%BD%B9%E6%89%80%E5%AF%84%E8%B4%88%E8%A7%80%E9%9F%B3%E5%B1%B1%E5%87%8C%E9%9B%B2%E7%A6%AA%E5%AF%BA%E7%A2%91.jpg",
+    caption: "日據時代新莊郡役所寄贈凌雲禪寺的石碑。", artist: "Taiwankengo", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2018_Lingyun_Zen_Temple_%E6%96%B0%E8%8E%8A%E9%83%A1%E5%BD%B9%E6%89%80%E5%AF%84%E8%B4%88%E8%A7%80%E9%9F%B3%E5%B1%B1%E5%87%8C%E9%9B%B2%E7%A6%AA%E5%AF%BA%E7%A2%91.jpg" },
+  14: { src: COMMONS + "thumb/2/2f/Beitou_Puji_Temple_20150607.jpg/1280px-Beitou_Puji_Temple_20150607.jpg",
+    caption: "北投普濟寺，原真言宗鐵真院，遍路在這裡結願。", artist: "ironypoisoning", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Beitou_Puji_Temple_20150607.jpg" }
+};
+const credit = (p) => `攝影：<a href="${p.page}" target="_blank" rel="noopener">${esc(p.artist)}</a>，<a href="${p.licenseUrl}" target="_blank" rel="noopener">${p.license}</a>，經 Wikimedia Commons`;
+// Days without a free photo get a simple line drawing of a stone Buddha in its roadside shrine.
+const SHRINE_SVG = `<svg viewBox="0 0 240 120" role="img" aria-label="插圖：路旁小祠裡的石佛" class="shrine">
+  <path d="M0 110 H240" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M84 46 L120 22 L156 46 Z M92 46 V110 M148 46 V110" fill="none" stroke="currentColor" stroke-width="2"/>
+  <circle cx="120" cy="64" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M106 104 Q106 78 120 74 Q134 78 134 104 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+  <ellipse cx="120" cy="64" rx="14" ry="16" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+  <path d="M100 104 H140 V110 H100 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M20 110 Q40 80 60 110 M180 110 Q200 70 225 110" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+</svg>`;
+function dayFigure(n) {
+  const p = PHOTOS[n];
+  if (!p) return `<figure class="photo art">${SHRINE_SVG}</figure>`;
+  return `<figure class="photo"><img src="${p.src}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)} <span class="credit">${credit(p)}</span></figcaption></figure>`;
+}
+function renderPhotoCredits() {
+  const h = PHOTOS.hero;
+  $("lead").innerHTML = `<img src="${h.src}" alt="${esc(h.caption)}"><figcaption>${esc(h.caption)} <span class="credit">${credit(h)}</span></figcaption>`;
+  const seen = Object.values(PHOTOS);
+  $("photo-credits").innerHTML = "照片：" + seen.map((p) => `${esc(p.caption.replace(/[。，].*$/, ""))}（${credit(p)}）`).join("；") + "。插圖為本站自繪。";
+}
+
 // ---------- render ----------
 function render(prev) {
   $("title").textContent = trip.title || "我的兩週旅行";
@@ -245,7 +338,7 @@ function render(prev) {
     html += `<div class="day${dayNew ? " is-new" : ""}" style="--c:${colour}" data-day="${n}">
       <div class="day-head"><span>第 ${n} 天${date ? " · " + md(date) : ""} · ${esc(d.base || "")}</span><span class="meta">走路 ${walk.toFixed(1)} 公里</span></div>
       ${d.weather_risk ? `<div class="risk">⚠ ${esc(d.weather_risk)}</div>` : ""}
-      <div class="wx" id="wx-${n}"></div>`;
+      <div class="wx" id="wx-${n}"></div>${dayFigure(n)}`;
     for (const it of items) {
       const k = itemKey(n, it);
       const isNew = prev && (!prevKeys.has(k) || prevCosts.get(k) !== JSON.stringify(it));
@@ -413,6 +506,7 @@ fetch("https://api.frankfurter.dev/v2/rates?base=TWD&quotes=JPY,KRW")
   })
   .catch(() => { rateNote = "今天的匯率查不到（離線也沒關係）"; renderRate(); });
 
+renderPhotoCredits();
 loadOnce();
 </script>
 </body>
