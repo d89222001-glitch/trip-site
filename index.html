@@ -319,6 +319,8 @@ const PHOTOS = {
     caption: "北投普濟寺，原真言宗鐵真院，遍路在這裡結願。", artist: "ironypoisoning", license: "CC BY-SA 2.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     page: "https://commons.wikimedia.org/wiki/File:Beitou_Puji_Temple_20150607.jpg" }
 };
+// Extra main photos from stones.js, so that every day has one.
+for (const [k, p] of Object.entries(window.MORE_PHOTOS || {})) PHOTOS[k] = { ...p, src: COMMONS + p.src };
 const credit = (p) => `攝影：<a href="${p.page}" target="_blank" rel="noopener">${esc(p.artist)}</a>，<a href="${p.licenseUrl}" target="_blank" rel="noopener">${p.license}</a>，經 Wikimedia Commons`;
 // Days without a free photo get a simple line drawing of a stone Buddha in its roadside shrine.
 const SHRINE_SVG = `<svg viewBox="0 0 240 120" role="img" aria-label="插圖：路旁小祠裡的石佛" class="shrine">
